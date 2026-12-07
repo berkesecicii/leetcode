@@ -1,0 +1,41 @@
+#we know that we have a string double list. we can check each column and row and also the 3x3 blocks if they has same variable but except . because it's mean empty and that is not problem for being a valid sudoku. we can use for loops and recommended time cmplexity is betterh than O(n^2) so we can try firstly some nestede loops or maybe recursive functions or not. up to us.
+class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -> bool:
+        check_multiple_variables={}
+       
+        for c in range(len(board)):
+            seen={}
+            for r in range(len(board[c])):
+                value=board[r][c]
+                if value==".":
+                    continue
+                seen[value]=seen.get(value,0)+1
+                if seen[value]>1:
+                    return False
+                
+
+        for r in range(len(board)):
+            seen={}
+            for c in range(len(board[r])):
+                value=board[r][c]
+                if value=='.':
+                    continue
+                seen[value]=seen.get(value,0)+1
+                if seen[value]>1:
+                    return False
+        
+        for start_r in [0, 3, 6]:         
+            for start_c in [0, 3, 6]:          
+                seen = {}               
+                for r in range(start_r, start_r + 3):
+                    for c in range(start_c, start_c + 3):
+                        value = board[r][c]
+                        if value == ".":
+                            continue
+                        seen[value] = seen.get(value, 0) + 1
+                        if seen[value] > 1:
+                            return False
+
+        return True
+
+        
